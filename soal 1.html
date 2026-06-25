@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 1 | Mengenal Bimbingan dan Konseling</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap');
+
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #40916c;
+            --primary-dark: #1b4332;
+            --accent: #d4a373;
+            --accent-light: #e9c46a;
+            --bg: #fefae0;
+            --bg-dark: #f0ead2;
+            --text: #283618;
+            --text-light: #606c38;
+            --white: #ffffff;
+            --success: #52b788;
+            --error: #e76f51;
+            --warning: #f4a261;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.15);
+            --shadow-lg: 0 10px 40px rgba(45, 106, 79, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(45, 106, 79, 0.1);
+            z-index: 2000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0.6rem 2rem;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .top-bar a {
+            color: var(--accent-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover { color: var(--white); }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(254, 250, 224, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 2rem 3rem;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg-dark) 50%, #dde5b6 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(45, 106, 79, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .quiz-badges {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge.outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .badge.accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .hero-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--primary-dark);
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-light);
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-card .icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card .value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stat-card .label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Instructions */
+        .instructions {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .instructions h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .instructions-list {
+            list-style: none;
+            counter-reset: instr;
+        }
+
+        .instructions-list li {
+            counter-increment: instr;
+            padding: 0.5rem 0 0.5rem 2.5rem;
+            position: relative;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .instructions-list li::before {
+            content: counter(instr);
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .question-card.correct {
+            border-left: 4px solid var(--success);
+            background: linear-gradient(to right, rgba(82, 183, 136, 0.05), var(--white));
+        }
+
+        .question-card.incorrect {
+            border-left: 4px solid var(--error);
+            background: linear-gradient(to right, rgba(231, 111, 81, 0.05), var(--white));
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .question-number {
+            flex-shrink: 0;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .question-meta {
+            flex: 1;
+        }
+
+        .question-type {
+            display: inline-block;
+            background: var(--bg-dark);
+            color: var(--primary);
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .question-type.essay {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .question-text {
+            font-size: 1.02rem;
+            color: var(--text);
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin: 1rem 0;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            padding: 0.9rem 1.2rem;
+            background: var(--bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .option:hover {
+            background: var(--bg-dark);
+            border-color: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+        .option input[type="radio"] {
+            margin-top: 0.3rem;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option.selected {
+            background: rgba(45, 106, 79, 0.1);
+            border-color: var(--primary);
+        }
+
+        .option.correct-answer {
+            background: rgba(82, 183, 136, 0.15);
+            border-color: var(--success);
+        }
+
+        .option.wrong-answer {
+            background: rgba(231, 111, 81, 0.15);
+            border-color: var(--error);
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            width: 26px;
+            height: 26px;
+            background: var(--white);
+            border: 1px solid var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        /* Essay Textarea */
+        .essay-area {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid rgba(45, 106, 79, 0.2);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            resize: vertical;
+            transition: border-color 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .essay-area:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .essay-hint {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 1.2rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .feedback.show { display: block; }
+
+        .feedback.correct {
+            background: rgba(82, 183, 136, 0.1);
+            border-left: 4px solid var(--success);
+            color: var(--primary-dark);
+        }
+
+        .feedback.incorrect {
+            background: rgba(231, 111, 81, 0.1);
+            border-left: 4px solid var(--error);
+            color: var(--primary-dark);
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Submit Area */
+        .submit-area {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: var(--shadow-lg);
+            color: var(--white);
+        }
+
+        .submit-area h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .submit-area p {
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            margin-left: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Result Card */
+        .result-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            margin: 2rem 0;
+            text-align: center;
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .result-card.show { display: block; }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 1.5s infinite;
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-score {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin: 1rem 0;
+            line-height: 1;
+        }
+
+        .result-score span {
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .result-message {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .score-bar {
+            background: var(--bg-dark);
+            height: 12px;
+            border-radius: 50px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 50px;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .result-stat {
+            text-align: center;
+        }
+
+        .result-stat .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .result-stat .lbl {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-stat.correct .num { color: var(--success); }
+        .result-stat.incorrect .num { color: var(--error); }
+        .result-stat.pending .num { color: var(--warning); }
+
+        .result-actions {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-result {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-result.primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-result.primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-result.outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-result.outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Chapter Nav */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 3rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(45, 106, 79, 0.1);
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            color: var(--text);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            transition: all 0.3s;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-btn.prev { justify-content: flex-start; }
+        .nav-btn.next { justify-content: flex-end; text-align: right; }
+
+        .nav-btn .arrow {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .nav-btn .label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn .title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        footer .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        footer p { font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+        footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        footer a:hover { color: var(--white); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 1.6rem; }
+            main { padding: 2rem 1.2rem; }
+            .question-card { padding: 1.5rem; }
+            .submit-area { padding: 1.8rem; }
+            .result-score { font-size: 3rem; }
+        }
+
+        /* Scroll indicator */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 999;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <span>📝 Uji Formatif · Bab 1 · Mengenal Bimbingan dan Konseling</span>
+        <a href="1.html">← Kembali ke Materi</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-brand">Y · YULTISWATI</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Daftar Isi</a></li>
+            <li><a href="1.html">Materi Bab 1</a></li>
+            <li><a href="#quiz">Soal</a></li>
+            <li><a href="#result">Hasil</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="breadcrumb">
+                <a href="index.html">🏠 Daftar Isi</a> / <a href="1.html">Bab 1</a> / <span>Uji Formatif</span>
+            </div>
+
+            <div class="quiz-badges">
+                <span class="badge">Uji Formatif</span>
+                <span class="badge outline">Bab 01</span>
+                <span class="badge accent">10 Soal</span>
+            </div>
+
+            <div class="hero-icon">📝</div>
+            <h1>Uji Formatif Bab 1</h1>
+            <p class="hero-subtitle">Mengenal Bimbingan dan Konseling</p>
+            <p class="hero-desc">
+                Ukur pemahamanmu terhadap materi Bab 1 melalui 10 soal pilihan ganda dan esai singkat. Jawab dengan jujur dan teliti — setiap soal adalah cermin dari perjalanan belajarmu.
+            </p>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="icon">📋</div>
+                    <div class="value">10</div>
+                    <div class="label">Total Soal</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">⏱️</div>
+                    <div class="value">30'</div>
+                    <div class="label">Menit</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🎯</div>
+                    <div class="value">75</div>
+                    <div class="label">KKM</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">⭐</div>
+                    <div class="value">100</div>
+                    <div class="label">Skor Maks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <main>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h2>📌 Petunjuk Pengerjaan</h2>
+            <ol class="instructions-list">
+                <li>Bacalah <strong>do'a sebelum belajar</strong> agar diberi kemudahan dalam memahami soal.</li>
+                <li>Soal terdiri dari <strong>7 pilihan ganda</strong> (masing-masing 10 poin) dan <strong>3 esai singkat</strong> (masing-masing 10 poin).</li>
+                <li>Pilihlah satu jawaban yang paling tepat untuk soal pilihan ganda dengan mengklik opsi.</li>
+                <li>Jawablah soal esai dengan kalimatmu sendiri secara singkat dan jelas.</li>
+                <li>Tekan tombol <strong>"Periksa Jawaban"</strong> setelah semua soal terisi untuk melihat hasil.</li>
+                <li>Kamu dapat mengulang ujian dengan menekan tombol <strong>"Ulangi Uji"</strong>.</li>
+                <li>KKM (Kriteria Ketuntasan Minimal) adalah <strong>75 dari 100</strong>.</li>
+            </ol>
+        </div>
+
+        <!-- Quiz Form -->
+        <form id="quizForm">
+
+            <!-- Question 1 -->
+            <div class="question-card" data-question="1" data-type="mc" data-answer="C">
+                <div class="question-header">
+                    <div class="question-number">1</div>
+                    <div class="question-meta">
+                        <span class="question-type">Pilihan Ganda · 10 poin</span>
+                        <p class="question-text">Apa yang dimaksud dengan Bimbingan dan Konseling (BK) di sekolah?</p>
+                    </div>
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="A">
+                        <span class="option-letter">A</span>
+                        <span>Layanan hukuman bagi siswa yang melanggar tata tertib sekolah</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="B">
+                        <span class="option-letter">B</span>
+                        <span>Mata pelajaran tambahan yang wajib diikuti semua siswa</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="C">
+                        <span class="option-letter">C</span>
+                        <span>Layanan bantuan sistematis untuk membantu siswa mengenal diri dan berkembang secara optimal</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="D">
+                        <span class="option-letter">D</span>
+                        <span>Kegiatan ekstrakurikuler untuk siswa yang bermasalah</span>
+                    </label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-card" data-question="2" data-type="mc" data-answer="B">
+                <div class="question-header">
+                    <div class="question-number">2</div>
+                    <div class="question-meta">
+                        <span class="question-type">Pilihan Ganda · 10 poin</span>
+                        <p class="question-text">Perbedaan mendasar antara <em>bimbingan</em> dan <em>konseling</em> adalah...</p>
+                    </div>
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="A">
+                        <span class="option-letter">A</span>
+                        <span>Bimbingan untuk guru, konseling untuk siswa</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="B">
+                        <span class="option-letter">B</span>
+                        <span>Bimbingan bersifat pencegahan dan pengembangan, konseling bersifat pengentasan masalah melalui wawancara</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="C">
+                        <span class="option-letter">C</span>
+                        <span>Bimbingan dilakukan di kelas, konseling di rumah</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="D">
+                        <span class="option-letter">D</span>
+                        <span>Tidak ada perbedaan, keduanya sama</span>
+                    </label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-card" data-question="3" data-type="mc" data-answer="A">
+                <div class="question-header">
+                    <div class="question-number">3</div>
+                    <div class="question-meta">
+                        <span class="question-type">Pilihan Ganda · 10 poin</span>
+                        <p class="question-text">Seorang siswa merasa cemas menghadapi ujian dan tidak tahu cara belajar yang efektif. Layanan BK yang paling tepat untuk membantunya menemukan gaya belajar yang sesuai termasuk dalam bidang...</p>
+                    </div>
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="A">
+                        <span class="option-letter">A</span>
+                        <span>Bidang Belajar</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="B">
+                        <span class="option-letter">B</span>
+                        <span>Bidang Karir</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="C">
+                        <span class="option-letter">C</span>
+                        <span>Bidang Sosial</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="D">
+                        <span class="option-letter">D</span>
+                        <span>Bidang Pribadi saja</span>
+                    </label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-card" data-question="4" data-type="mc" data-answer="D">
+                <div class="question-header">
+                    <div class="question-number">4</div>
+                    <div class="question-meta">
+                        <span class="question-type">Pilihan Ganda · 10 poin</span>
+                        <p class="question-text">Guru BK memberikan layanan informasi tentang bahaya narkoba kepada seluruh siswa kelas 7 melalui kelas. Fungsi BK yang dijalankan adalah...</p>
+                    </div>
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q4" value="A">
+                        <span class="option-letter">A</span>
+                        <span>Fungsi Pemahaman</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="B">
+                        <span class="option-letter">B</span>
+                        <span>Fungsi Pengentasan</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="C">
+                        <span class="option-letter">C</span>
+                        <span>Fungsi Pemeliharaan dan Pengembangan</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="D">
+                        <span class="option-letter">D</span>
+                        <span>Fungsi Pencegahan</span>
+                    </label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-card" data-question="5" data-type="mc" data-answer="B">
+                <div class="question-header">
+                    <div class="question-number">5</div>
+                    <div class="question-meta">
+                        <span class="question-type">Pilihan Ganda · 10 poin</span>
+                        <p class="question-text">Asas BK yang menyatakan bahwa data dan cerita siswa yang disampaikan kepada guru BK harus dijaga kerahasiaannya disebut...</p>
+                    </div>
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q5" value="A">
+                        <span class="option-letter">A</span>
+                        <span>Asas Kemandirian</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="B">
+                        <span class="option-letter">B</span>
+                        <span>Asas Kerahasiaan</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="C">
+                        <span class="option-letter">C</span>
+                        <span>Asas Keahlian</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="D">
+                        <span class="option-letter">D</span>
+                        <span>Asas Alih Tangan</span>
+                    </label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question-card" data-question="6" data-type="mc" data-answer="C">
+                <div class="question-header">
+                    <div class="question-number">6</div>
+                    <div class="question-meta">
+                        <span class="question-type">Pilihan Ganda · 10 poin</span>
+                        <p class="question-text">Layanan BK yang dilakukan melalui pertemuan tatap muka di depan kelas untuk seluruh siswa dalam satu rombongan belajar disebut...</p>
+                    </div>
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q6" value="A">
+                        <span class="option-letter">A</span>
+                        <span>Konseling Individual</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="B">
+                        <span class="option-letter">B</span>
+                        <span>Bimbingan Kelompok</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="C">
+                        <span class="option-letter">C</span>
+                        <span>Layanan Klasikal</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="D">
+                        <span class="option-letter">D</span>
+                        <span>Alih Tangan (Referal)</span>
+                    </label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question-card" data-question="7" data-type="mc" data-answer="A">
+                <div class="question-header">
+                    <div class="question-number">7</div>
+                    <div class="question-meta">
+                        <span class="question-type">Pilihan Ganda · 10 poin</span>
+                        <p class="question-text">Dalam perspektif Islam, kegiatan membimbing dan menasihati sesama merupakan cerminan dari...</p>
+                    </div>
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q7" value="A">
+                        <span class="option-letter">A</span>
+                        <span>Amar ma'ruf nahi munkar sebagaimana disebutkan dalam QS. At-Taubah: 71</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="B">
+                        <span class="option-letter">B</span>
+                        <span>Kewajiban zakat dan sedekah</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="C">
+                        <span class="option-letter">C</span>
+                        <span>Ibadah haji dan umrah</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="D">
+                        <span class="option-letter">D</span>
+                        <span>Puasa sunnah di hari Senin dan Kamis</span>
+                    </label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 8 - Essay -->
+            <div class="question-card" data-question="8" data-type="essay" data-keywords="pribadi|sosial|belajar|karir">
+                <div class="question-header">
+                    <div class="question-number">8</div>
+                    <div class="question-meta">
+                        <span class="question-type essay">Esai Singkat · 10 poin</span>
+                        <p class="question-text">Sebutkan dan jelaskan secara singkat <strong>empat bidang bimbingan</strong> dalam layanan BK di sekolah!</p>
+                    </div>
+                </div>
+                <textarea class="essay-area" name="q8" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+                <p class="essay-hint">💡 Petunjuk: Jawaban ideal memuat 4 bidang (pribadi, sosial, belajar, karir) beserta penjelasan singkat masing-masing.</p>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 9 - Essay -->
+            <div class="question-card" data-question="9" data-type="essay" data-keywords="pemahaman|pencegahan|pengentasan|pemeliharaan|pengembangan">
+                <div class="question-header">
+                    <div class="question-number">9</div>
+                    <div class="question-meta">
+                        <span class="question-type essay">Esai Singkat · 10 poin</span>
+                        <p class="question-text">Jelaskan <strong>empat fungsi utama BK</strong> dan berikan masing-masing satu contoh konkretnya di sekolah!</p>
+                    </div>
+                </div>
+                <textarea class="essay-area" name="q9" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+                <p class="essay-hint">💡 Petunjuk: Jawaban ideal memuat 4 fungsi (pemahaman, pencegahan, pengentasan, pemeliharaan & pengembangan) beserta contoh masing-masing.</p>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 10 - Essay -->
+            <div class="question-card" data-question="10" data-type="essay" data-keywords="psikologi|al-qur'an|hadits|dunia-akhirat|khalifah|fitrah|iman|tauhid">
+                <div class="question-header">
+                    <div class="question-number">10</div>
+                    <div class="question-meta">
+                        <span class="question-type essay">Esai Singkat · 10 poin</span>
+                        <p class="question-text">Jelaskan perbedaan mendasar antara <strong>perspektif umum (Barat)</strong> dan <strong>perspektif Islam</strong> dalam memandang layanan BK, minimal dari 3 aspek!</p>
+                    </div>
+                </div>
+                <textarea class="essay-area" name="q10" placeholder="Tuliskan jawabanmu di sini..."></textarea>
+                <p class="essay-hint">💡 Petunjuk: Jawaban ideal memuat perbedaan dari aspek dasar pemikiran, tujuan akhir, pandangan tentang manusia, atau peran konselor.</p>
+                <div class="feedback"></div>
+            </div>
+
+        </form>
+
+        <!-- Submit Area -->
+        <div class="submit-area" id="submitArea">
+            <h2>🎯 Siap Mengirim Jawaban?</h2>
+            <p>Pastikan semua soal telah kamu isi dengan teliti. Jawabanmu akan diperiksa dan diberi umpan balik.</p>
+            <button type="button" class="btn btn-primary" onclick="submitQuiz()">
+                ✅ Periksa Jawaban
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetQuiz()">
+                🔄 Reset
+            </button>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card" id="resultCard">
+            <div class="result-icon" id="resultIcon">🎉</div>
+            <h2 class="result-title" id="resultTitle">Hasil Uji Formatif</h2>
+            <div class="result-score"><span id="scoreValue">0</span><span>/100</span></div>
+            <div class="score-bar">
+                <div class="score-fill" id="scoreFill"></div>
+            </div>
+            <p class="result-message" id="resultMessage"></p>
+
+            <div class="result-stats">
+                <div class="result-stat correct">
+                    <div class="num" id="correctCount">0</div>
+                    <div class="lbl">Benar</div>
+                </div>
+                <div class="result-stat incorrect">
+                    <div class="num" id="incorrectCount">0</div>
+                    <div class="lbl">Salah</div>
+                </div>
+                <div class="result-stat pending">
+                    <div class="num" id="essayCount">0</div>
+                    <div class="lbl">Esai (Manual)</div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button type="button" class="btn-result primary" onclick="scrollToTop()">
+                    ⬆️ Lihat Pembahasan
+                </button>
+                <button type="button" class="btn-result outline" onclick="resetQuiz()">
+                    🔄 Ulangi Uji
+                </button>
+                <a href="2.html" class="btn-result primary">
+                    Bab 2 →
+                </a>
+            </div>
+        </div>
+
+        <!-- Chapter Navigation -->
+        <div class="chapter-nav">
+            <a href="1.html" class="nav-btn prev">
+                <span class="arrow">←</span>
+                <div>
+                    <div class="label">Kembali ke</div>
+                    <div class="title">Materi Bab 1</div>
+                </div>
+            </a>
+
+            <a href="2.html" class="nav-btn next">
+                <div>
+                    <div class="label">Selanjutnya</div>
+                    <div class="title">Bab 2: Cara Belajar di MTsN 6 Agam</div>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scroll Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">Y · YULTISWATI</div>
+        <p>© 2026 · Yultiswati, S.Pd.</p>
+        <p>Guru BK · MTsN 6 Agam · Hak Cipta Dilindungi Undang-Undang</p>
+        <p style="margin-top: 0.8rem;"><a href="mailto:yultiswati07@gmail.com">yultiswati07@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // Feedback data for each question
+        const feedbackData = {
+            1: {
+                correct: "Tepat sekali! BK memang layanan bantuan sistematis untuk membantu siswa mengenal diri dan berkembang optimal, bukan tempat menghukum.",
+                incorrect: "Jawaban yang benar adalah <strong>C</strong>. BK adalah layanan bantuan sistematis yang membantu peserta didik mengenal diri, memahami lingkungan, dan mengambil keputusan untuk perkembangan hidupnya."
+            },
+            2: {
+                correct: "Benar! Bimbingan lebih bersifat pencegahan/pengembangan, sedangkan konseling bersifat pengentasan masalah melalui wawancara profesional.",
+                incorrect: "Jawaban yang benar adalah <strong>B</strong>. Bimbingan bersifat pencegahan dan pengembangan (preventif-developmental), sedangkan konseling bersifat pengentasan masalah (remedial) melalui hubungan bantuan profesional."
+            },
+            3: {
+                correct: "Hebat! Menemukan gaya belajar yang efektif memang termasuk dalam Bidang Belajar — salah satu dari empat bidang BK.",
+                incorrect: "Jawaban yang benar adalah <strong>A</strong>. Masalah cara belajar dan gaya belajar termasuk dalam <strong>Bidang Belajar</strong>, yang fokus pada pengembangan keterampilan akademik dan strategi belajar."
+            },
+            4: {
+                correct: "Sempurna! Memberikan informasi tentang bahaya narkoba adalah bentuk pencegahan sebelum masalah terjadi.",
+                incorrect: "Jawaban yang benar adalah <strong>D</strong>. Memberikan informasi bahaya narkoba kepada seluruh siswa adalah bentuk <strong>Fungsi Pencegahan (Preventif)</strong> — mencegah masalah sebelum terjadi."
+            },
+            5: {
+                correct: "Betul! Asas Kerahasiaan adalah pondasi kepercayaan dalam layanan BK — cerita siswa aman bersama guru BK.",
+                incorrect: "Jawaban yang benar adalah <strong>B</strong>. <strong>Asas Kerahasiaan</strong> menjamin bahwa data dan cerita siswa dijaga kerahasiaannya oleh guru BK — ini pondasi kepercayaan."
+            },
+            6: {
+                correct: "Tepat! Layanan Klasikal adalah layanan BK yang dilakukan di depan kelas untuk seluruh siswa — seperti modul ini!",
+                incorrect: "Jawaban yang benar adalah <strong>C</strong>. <strong>Layanan Klasikal</strong> adalah layanan tatap muka di depan kelas untuk seluruh siswa dalam satu rombongan belajar."
+            },
+            7: {
+                correct: "Masya Allah! Amar ma'ruf nahi munkar adalah esensi dari kegiatan membimbing sesama — sesuai QS. At-Taubah: 71.",
+                incorrect: "Jawaban yang benar adalah <strong>A</strong>. Dalam Islam, membimbing dan menasihati sesama adalah cerminan <strong>amar ma'ruf nahi munkar</strong> sebagaimana disebutkan dalam QS. At-Taubah: 71."
+            }
+        };
+
+        // Option selection visual
+        document.querySelectorAll('.option input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const card = this.closest('.question-card');
+                card.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                this.closest('.option').classList.add('selected');
+            });
+        });
+
+        // Progress bar on scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            const scrollBtn = document.getElementById('scrollTop');
+            if (scrollTop > 500) scrollBtn.classList.add('show');
+            else scrollBtn.classList.remove('show');
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function submitQuiz() {
+            // Validate all MC questions answered
+            let allAnswered = true;
+            let unanswered = [];
+
+            for (let i = 1; i <= 7; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selected) {
+                    allAnswered = false;
+                    unanswered.push(i);
+                }
+            }
+
+            for (let i = 8; i <= 10; i++) {
+                const textarea = document.querySelector(`textarea[name="q${i}"]`);
+                if (!textarea.value.trim()) {
+                    allAnswered = false;
+                    unanswered.push(i);
+                }
+            }
+
+            if (!allAnswered) {
+                alert(`⚠️ Soal nomor ${unanswered.join(', ')} belum dijawab.\n\nSilakan lengkapi semua soal sebelum memeriksa jawaban.`);
+                return;
+            }
+
+            // Confirm submission
+            if (!confirm('Apakah kamu yakin ingin mengirim jawaban?\n\nPastikan semua jawaban sudah kamu periksa dengan teliti.')) {
+                return;
+            }
+
+            let correctCount = 0;
+            let incorrectCount = 0;
+
+            // Grade MC questions
+            for (let i = 1; i <= 7; i++) {
+                const card = document.querySelector(`[data-question="${i}"]`);
+                const correctAnswer = card.dataset.answer;
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const userAnswer = selected ? selected.value : null;
+                const feedback = card.querySelector('.feedback');
+
+                // Disable all options
+                card.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.add('disabled');
+                    const radio = opt.querySelector('input');
+                    radio.disabled = true;
+                });
+
+                // Mark correct answer
+                card.querySelectorAll('.option').forEach(opt => {
+                    const radio = opt.querySelector('input');
+                    if (radio.value === correctAnswer) {
+                        opt.classList.add('correct-answer');
+                    }
+                });
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    card.classList.add('correct');
+                    feedback.className = 'feedback show correct';
+                    feedback.innerHTML = `<div class="feedback-title">✅ Jawaban Benar (+10)</div><p>${feedbackData[i].correct}</p>`;
+                } else {
+                    incorrectCount++;
+                    card.classList.add('incorrect');
+                    // Mark wrong answer
+                    card.querySelectorAll('.option').forEach(opt => {
+                        const radio = opt.querySelector('input');
+                        if (radio.value === userAnswer) {
+                            opt.classList.add('wrong-answer');
+                        }
+                    });
+                    feedback.className = 'feedback show incorrect';
+                    feedback.innerHTML = `<div class="feedback-title">❌ Jawaban Salah (0)</div><p>${feedbackData[i].incorrect}</p>`;
+                }
+            }
+
+            // Grade Essay questions (keyword-based)
+            let essayScore = 0;
+            for (let i = 8; i <= 10; i++) {
+                const card = document.querySelector(`[data-question="${i}"]`);
+                const keywords = card.dataset.keywords.split('|');
+                const textarea = document.querySelector(`textarea[name="q${i}"]`);
+                const answer = textarea.value.toLowerCase();
+                const feedback = card.querySelector('.feedback');
+
+                textarea.disabled = true;
+                textarea.style.background = 'var(--bg-dark)';
+
+                let matchCount = 0;
+                let matchedKeywords = [];
+                keywords.forEach(kw => {
+                    if (answer.includes(kw.toLowerCase())) {
+                        matchCount++;
+                        matchedKeywords.push(kw);
+                    }
+                });
+
+                const ratio = matchCount / keywords.length;
+                let score = 0;
+                let status = '';
+                let message = '';
+
+                if (ratio >= 0.8) {
+                    score = 10;
+                    status = 'correct';
+                    message = `Jawaban sangat lengkap! Kata kunci terdeteksi: <strong>${matchedKeywords.join(', ')}</strong>. Guru akan memberikan penilaian final.`;
+                } else if (ratio >= 0.5) {
+                    score = 7;
+                    status = 'correct';
+                    message = `Jawaban cukup baik. Kata kunci terdeteksi: <strong>${matchedKeywords.join(', ')}</strong>. Perlu dilengkapi lagi.`;
+                } else if (ratio > 0) {
+                    score = 4;
+                    status = 'incorrect';
+                    message = `Jawaban perlu dilengkapi. Kata kunci terdeteksi: <strong>${matchedKeywords.length > 0 ? matchedKeywords.join(', ') : 'belum ada'}</strong>. Baca kembali materi Bab 1.`;
+                } else {
+                    score = 0;
+                    status = 'incorrect';
+                    message = `Jawaban belum memuat kata kunci yang diharapkan. Silakan baca kembali materi Bab 1 dan coba lagi.`;
+                }
+
+                essayScore += score;
+                card.classList.add(status);
+                feedback.className = `feedback show ${status}`;
+                feedback.innerHTML = `<div class="feedback-title">${status === 'correct' ? '✅' : '⚠️'} Penilaian Otomatis (+${score}/10)</div><p>${message}</p><p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-light);"><em>*Penilaian esai bersifat otomatis berdasarkan kata kunci. Guru dapat memberikan penilaian final.</em></p>`;
+            }
+
+            const totalScore = (correctCount * 10) + essayScore;
+
+            // Show result
+            const resultCard = document.getElementById('resultCard');
+            resultCard.classList.add('show');
+            document.getElementById('scoreValue').textContent = totalScore;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = 7 - correctCount;
+            document.getElementById('essayCount').textContent = 3;
+
+            // Animate score bar
+            setTimeout(() => {
+                document.getElementById('scoreFill').style.width = totalScore + '%';
+            }, 300);
+
+            // Result message
+            let icon, title, message;
+            if (totalScore >= 90) {
+                icon = '🏆';
+                title = 'Luar Biasa, Masya Allah!';
+                message = 'Kamu menguasai materi Bab 1 dengan sangat baik. Pertahankan semangat belajarmu dan jadilah teladan bagi teman-teman!';
+            } else if (totalScore >= 75) {
+                icon = '🎉';
+                title = 'Selamat, Kamu Tuntas!';
+                message = 'Kamu telah mencapai KKM (75). Pemahamanmu sudah baik, terus tingkatkan dengan membaca kembali materi yang belum dikuasai.';
+            } else if (totalScore >= 60) {
+                icon = '💪';
+                title = 'Hampir Tuntas!';
+                message = 'Sayang sekali, kamu belum mencapai KKM. Jangan menyerah! Baca kembali materi Bab 1 dan ulangi uji formatif ini.';
+            } else {
+                icon = '📚';
+                title = 'Perlu Belajar Lagi';
+                message = 'Kamu perlu mengulang materi Bab 1 dengan lebih teliti. Jangan malu bertanya kepada guru BK — mereka siap membantumu!';
+            }
+
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultMessage').textContent = message;
+
+            // Hide submit area
+            document.getElementById('submitArea').style.display = 'none';
+
+            // Scroll to result
+            setTimeout(() => {
+                resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+        }
+
+        function resetQuiz() {
+            if (!confirm('Apakah kamu yakin ingin mengulang uji formatif?\n\nSemua jawaban akan dihapus.')) return;
+
+            // Reset form
+            document.getElementById('quizForm').reset();
+
+            // Reset all cards
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.remove('correct', 'incorrect');
+                card.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected', 'correct-answer', 'wrong-answer', 'disabled');
+                    opt.querySelector('input').disabled = false;
+                });
+                const feedback = card.querySelector('.feedback');
+                feedback.className = 'feedback';
+                feedback.innerHTML = '';
+            });
+
+            // Reset textareas
+            document.querySelectorAll('.essay-area').forEach(ta => {
+                ta.disabled = false;
+                ta.style.background = '';
+            });
+
+            // Hide result
+            document.getElementById('resultCard').classList.remove('show');
+            document.getElementById('submitArea').style.display = '';
+            document.getElementById('scoreFill').style.width = '0%';
+
+            scrollToTop();
+        }
+    </script>
+
+</body>
+</html>

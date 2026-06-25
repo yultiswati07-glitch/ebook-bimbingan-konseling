@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2: Cara Belajar di MTsN 6 Agam | Modul BK Kelas 7 Semester I</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap');
+
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #40916c;
+            --primary-dark: #1b4332;
+            --accent: #d4a373;
+            --accent-light: #e9c46a;
+            --bg: #fefae0;
+            --bg-dark: #f0ead2;
+            --text: #283618;
+            --text-light: #606c38;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.15);
+            --shadow-lg: 0 10px 40px rgba(45, 106, 79, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0.6rem 2rem;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-bar a {
+            color: var(--accent-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover { color: var(--white); }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(45, 106, 79, 0.1);
+            z-index: 2000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(254, 250, 224, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero {
+            padding: 5rem 2rem 4rem;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg-dark) 50%, #dde5b6 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(45, 106, 79, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .chapter-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge.outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .chapter-label {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-light);
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: var(--primary-dark);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .author-line {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-width: 500px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-info { font-size: 0.9rem; }
+        .author-info strong { color: var(--primary-dark); display: block; }
+        .author-info span { color: var(--text-light); font-size: 0.85rem; }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 80px;
+        }
+
+        .section-letter {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-right: 0.8rem;
+            vertical-align: middle;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .section p.lead {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-style: italic;
+            border-left: 3px solid var(--accent);
+            padding-left: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Definition Cards */
+        .definition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .definition-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+
+        .definition-card .label {
+            display: inline-block;
+            background: var(--bg-dark);
+            color: var(--primary);
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .definition-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .definition-card p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover { transform: translateY(-4px); }
+
+        .feature-item .icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-item h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+
+        .timeline-item {
+            position: relative;
+            background: var(--white);
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.65rem;
+            top: 1.5rem;
+            width: 14px;
+            height: 14px;
+            background: var(--primary);
+            border: 3px solid var(--white);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .timeline-item .time {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Quran Verse */
+        .quran-verse {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .quran-verse .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            line-height: 2;
+            margin-bottom: 1rem;
+            direction: rtl;
+        }
+
+        .quran-verse .translation {
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.95;
+        }
+
+        .quran-verse .reference {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* Key Concept Box */
+        .key-concept {
+            background: var(--white);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .key-concept .label {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .key-concept h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .key-concept p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+            font-size: 0.9rem;
+            color: var(--text);
+            vertical-align: top;
+        }
+
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:hover { background: var(--bg-dark); }
+
+        /* Video Button */
+        .video-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.7rem 1.3rem;
+            border-radius: 50px;
+            border: 1px solid var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 1.5rem 0;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .video-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Keywords */
+        .keywords {
+            background: var(--bg-dark);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 3rem 0;
+        }
+
+        .keywords h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .keyword-tag {
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(45, 106, 79, 0.15);
+        }
+
+        /* Quiz CTA */
+        .quiz-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .quiz-cta .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+        .quiz-cta h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .quiz-cta p {
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .quiz-btn {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Navigation */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 3rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(45, 106, 79, 0.1);
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            color: var(--text);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            transition: all 0.3s;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-btn.prev { justify-content: flex-start; }
+        .nav-btn.next { justify-content: flex-end; text-align: right; }
+
+        .nav-btn .arrow {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .nav-btn .label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn .title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        footer .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        footer p { font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+        footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        footer a:hover { color: var(--white); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 1.8rem; }
+            main { padding: 2rem 1.2rem; }
+            .section h2 { font-size: 1.4rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section { animation: fadeInUp 0.6s ease forwards; }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <span>📘 Bab 2 dari 10 · Modul BK Kelas 7 Semester I</span>
+        <a href="index.html">← Daftar Isi</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-brand">Y · YULTISWATI</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Daftar Isi</a></li>
+            <li><a href="#A">Madrasahku</a></li>
+            <li><a href="#B">Tata Tertib</a></li>
+            <li><a href="#C">Adaptasi</a></li>
+            <li><a href="uji-formatif-2.html">Uji Formatif</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="breadcrumb">
+                <a href="index.html">🏠 Daftar Isi</a> / <span>Bab 2</span>
+            </div>
+
+            <div class="chapter-badges">
+                <span class="badge">Bab 02</span>
+                <span class="badge outline">Adaptasi Sekolah</span>
+                <span class="badge outline">Kelas 7 · Semester I</span>
+            </div>
+
+            <div class="chapter-label">Bab 02 · Adaptasi</div>
+            <h1>Cara Belajar di MTsN 6 Agam</h1>
+            <p class="hero-subtitle">Rumah Barumu untuk Menuntut Ilmu</p>
+            <p class="hero-desc">
+                Memasuki MTsN 6 Agam adalah awal dari petualangan baru — tempat di mana ilmu pengetahuan berpadu dengan nilai-nilai keislaman, membentuk pribadi pelajar yang cerdas, berakhlak, dan siap menghadapi masa depan dengan penuh percaya diri.
+            </p>
+
+            <div class="author-line">
+                <div class="author-avatar">YY</div>
+                <div class="author-info">
+                    <strong>Yultiswati, S.Pd.</strong>
+                    <span>Guru BK · MTsN 6 Agam</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Section A -->
+        <section class="section" id="A">
+            <span class="section-letter">A</span>
+            <h2>Mengenal MTsN 6 Agam</h2>
+
+            <p class="lead">
+                MTsN 6 Agam adalah madrasah tsanawiyah negeri yang memadukan kurikulum nasional dengan nilai-nilai keislaman — rumah barumu untuk menuntut ilmu dunia dan akhirat.
+            </p>
+
+            <p>
+                Selamat datang di <strong>MTsN 6 Agam</strong>! Madrasah ini bukan sekadar tempat belajar — ia adalah <em>rumah kedua</em> yang akan mendampingi kamu selama tiga tahun ke depan. Di sini, kamu akan menemukan perpaduan unik antara ilmu pengetahuan modern dan nilai-nilai keislaman yang membentuk karakter.
+            </p>
+
+            <p>
+                Sebagai siswa baru, wajar jika kamu merasa campur aduk — antara semangat, cemas, dan penasaran. Semua perasaan itu normal. Bab ini akan membantumu mengenal madrasah dengan lebih dekat, sehingga kamu dapat beradaptasi dengan nyaman dan meraih prestasi terbaik.
+            </p>
+
+            <div class="definition-grid">
+                <div class="definition-card">
+                    <span class="label">🏫 Profil</span>
+                    <h4>MTsN 6 Agam</h4>
+                    <p>Madrasah Tsanawiyah Negeri di bawah naungan Kementerian Agama, menyelenggarakan pendidikan setingkat SMP dengan kurikulum berbasis Islam.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">🎯 Visi</span>
+                    <h4>Terwujudnya Insan Cerdas & Berakhlak</h4>
+                    <p>Membentuk peserta didik yang unggul dalam prestasi, berlandaskan iman dan takwa, serta berakhlakul karimah dalam kehidupan sehari-hari.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">🌟 Misi</span>
+                    <h4>Pendidikan Holistik</h4>
+                    <p>Menyelenggarakan pembelajaran yang mengembangkan aspek kognitif, afektif, dan psikomotorik dalam bingkai nilai-nilai Islam.</p>
+                </div>
+            </div>
+
+            <div class="quran-verse">
+                <div class="arabic">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</div>
+                <div class="translation">"Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan."</div>
+                <div class="reference">— QS. Al-'Alaq [96]: 1</div>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Profil MTsN 6 Agam</a>
+        </section>
+
+        <!-- Section B -->
+        <section class="section" id="B">
+            <span class="section-letter">B</span>
+            <h2>Tata Tertib dan Budaya Madrasah</h2>
+
+            <p class="lead">
+                Tata tertib bukan sekadar aturan — ia adalah kesepakatan bersama untuk menciptakan lingkungan belajar yang kondusif, aman, dan penuh keberkahan.
+            </p>
+
+            <p>
+                Setiap madrasah memiliki tata tertib yang menjadi pedoman kehidupan bersama. Di MTsN 6 Agam, tata tertib dirancang bukan untuk mengekang, melainkan untuk <strong>melindungi dan membimbing</strong> setiap siswa agar dapat belajar dengan tenang dan berkembang secara optimal.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">🕌</div>
+                    <h4>Ibadah Berjamaah</h4>
+                    <p>Dzuhur berjamaah di madrasah sebagai pembiasaan spiritual harian.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">👔</div>
+                    <h4>Seragam Rapi</h4>
+                    <p>Memakai seragam sesuai ketentuan — cerminan kedisiplinan dan identitas.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">⏰</div>
+                    <h4>Hadir Tepat Waktu</h4>
+                    <p>Datang sebelum bel masuk — menghargai waktu adalah bagian dari iman.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">📚</div>
+                    <h4>Membawa Perlengkapan</h4>
+                    <p>Buku, alat tulis, dan semangat belajar — bekal harian seorang pelajar.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🤝</div>
+                    <h4>Sopan Santun</h4>
+                    <p>Menghormati guru, staf, dan sesama teman — akhlak adalah mahkota pelajar.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">📵</div>
+                    <h4>Bebas Gadget Saat KBM</h4>
+                    <p>Fokus pada pelajaran — HP disimpan untuk konsentrasi maksimal.</p>
+                </div>
+            </div>
+
+            <div class="key-concept">
+                <span class="label">💎 Konsep Kunci</span>
+                <h4>Disiplin = Kebebasan Sejati</h4>
+                <p>Banyak siswa mengira tata tertib membatasi kebebasan. Padahal, <strong>disiplin adalah jembatan menuju kebebasan sejati</strong> — kebebasan dari kebodohan, kemalasan, dan penyesalan. Seperti sabda Rasulullah ﷺ: <em>"Orang mukmin yang kuat lebih baik dan lebih dicintai Allah daripada orang mukmin yang lemah."</em> (HR. Muslim)</p>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Tata Tertib Madrasah</a>
+        </section>
+
+        <!-- Section C -->
+        <section class="section" id="C">
+            <span class="section-letter">C</span>
+            <h2>Strategi Adaptasi Siswa Baru</h2>
+
+            <p class="lead">
+                Masa adaptasi adalah fase penting — butuh waktu untuk merasa "di rumah" di lingkungan baru. Berikut langkah-langkah praktis untuk membantumu beradaptasi dengan nyaman.
+            </p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">Minggu 1</span>
+                    <h4>Kenali Lingkungan Fisik</h4>
+                    <p>Jelajahi kelas, perpustakaan, masjid, kantin, dan lapangan. Catat lokasi-lokasi penting agar tidak bingung di hari-hari pertama.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="time">Minggu 2</span>
+                    <h4>Kenali Teman Sekelas</h4>
+                    <p>Sapa teman dengan senyum, hafalkan nama-nama mereka, dan jadilah pendengar yang baik. Pertemanan dimulai dari inisiatif kecil.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="time">Minggu 3</span>
+                    <h4>Kenali Guru dan Mapel</h4>
+                    <p>Perhatikan cara mengajar setiap guru, catat mata pelajaran yang kamu sukai, dan jangan malu bertanya jika ada yang belum paham.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="time">Minggu 4</span>
+                    <h4>Bangun Rutinitas Belajar</h4>
+                    <p>Buat jadwal belajar harian di rumah, tentukan prioritas tugas, dan mulai terapkan manajemen waktu sederhana.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="time">Bulan 2+</span>
+                    <h4>Ikut Kegiatan Madrasah</h4>
+                    <p>Pilih ekstrakurikuler yang sesuai minat, ikuti lomba, dan mulai aktif dalam organisasi kelas atau OSIS.</p>
+                </div>
+            </div>
+
+            <div class="key-concept">
+                <span class="label">📌 Tips Praktis</span>
+                <h4>3K: Kenali, Kerjakan, Kembangkan</h4>
+                <p><strong>Kenali</strong> lingkungan dan orang-orang di sekitarmu, <strong>Kerjakan</strong> tugas dan kewajiban dengan sungguh-sungguh, <strong>Kembangkan</strong> potensi diri melalui kegiatan positif. Tiga langkah sederhana ini akan membuatmu cepat merasa "di rumah" di MTsN 6 Agam.</p>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Tips Adaptasi Siswa Baru</a>
+        </section>
+
+        <!-- Section D -->
+        <section class="section" id="D">
+            <span class="section-letter">D</span>
+            <h2>Peran Guru dan Tenaga Kependidikan</h2>
+
+            <p class="lead">
+                Di MTsN 6 Agam, guru bukan sekadar pengajar — mereka adalah murabbi (pendidik), mursyid (pembimbing), dan teladan yang membimbingmu menuju kedewasaan yang utuh.
+            </p>
+
+            <p>
+                Mengenal peran setiap orang di madrasah akan membantumu membangun hubungan yang harmonis dan mendapatkan bimbingan yang tepat. Setiap orang dewasa di madrasah memiliki peran penting dalam perjalanan belajarmu.
+            </p>
+
+            <div class="definition-grid">
+                <div class="definition-card">
+                    <span class="label">👨‍🏫</span>
+                    <h4>Guru Mata Pelajaran</h4>
+                    <p>Mengajar ilmu pengetahuan, membimbing pemahaman, dan memberikan evaluasi. Setiap guru ahli di bidangnya masing-masing.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">👩‍🏫</span>
+                    <h4>Wali Kelas</h4>
+                    <p>"Orang tua kedua" di sekolah — memantau perkembangan akademik, karakter, dan kehadiranmu setiap hari.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">🤝</span>
+                    <h4>Guru BK</h4>
+                    <p>Sahabat perjalanan — membantumu mengenal diri, mengatasi masalah, dan merancang masa depan.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">👨‍💼</span>
+                    <h4>Kepala Madrasah</h4>
+                    <p>Pemimpin yang mengatur kebijakan dan memastikan seluruh kegiatan madrasah berjalan lancar.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">📚</span>
+                    <h4>Pustakawan</h4>
+                    <p>Penjaga khazanah ilmu — membantumu menemukan buku dan referensi yang kamu butuhkan.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">🕌</span>
+                    <h4>Guru Agama</h4>
+                    <p>Membimbing aspek spiritual — mengaji, fiqih, akhlak, dan sejarah Islam sebagai fondasi iman.</p>
+                </div>
+            </div>
+
+            <div class="quran-verse">
+                <div class="arabic">يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ</div>
+                <div class="translation">"Allah akan mengangkat (derajat) orang-orang yang beriman di antaramu dan orang-orang yang berilmu beberapa derajat."</div>
+                <div class="reference">— QS. Al-Mujadilah [58]: 11</div>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Peran Guru di Madrasah</a>
+        </section>
+
+        <!-- Section E -->
+        <section class="section" id="E">
+            <span class="section-letter">E</span>
+            <h2>Fasilitas dan Sumber Belajar</h2>
+
+            <p class="lead">
+                MTsN 6 Agam menyediakan berbagai fasilitas untuk mendukung proses belajarmu — manfaatkan dengan bijak untuk meraih prestasi terbaik.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">📖</div>
+                    <h4>Perpustakaan</h4>
+                    <p>Koleksi buku pelajaran, referensi, fiksi, dan jurnal — surga bagi pecinta literasi.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🔬</div>
+                    <h4>Laboratorium IPA</h4>
+                    <p>Tempat praktikum sains — belajar langsung dengan mikroskop, bahan kimia, dan alat peraga.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">💻</div>
+                    <h4>Lab Komputer</h4>
+                    <p>Fasilitas TIK untuk belajar teknologi, desain, dan literasi digital.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🕌</div>
+                    <h4>Masjid Madrasah</h4>
+                    <p>Pusat kegiatan spiritual — sholat berjamaah, kultum, dan kajian keislaman.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">⚽</div>
+                    <h4>Lapangan Olahraga</h4>
+                    <p>Futsal, voli, dan kegiatan fisik lainnya untuk menjaga kesehatan jasmani.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🎨</div>
+                    <h4>Ruang Seni & Budaya</h4>
+                    <p>Wadah kreativitas — kaligrafi, nasyid, teater, dan seni islami lainnya.</p>
+                </div>
+            </div>
+
+            <div class="key-concept">
+                <span class="label">💡 Ingat!</span>
+                <h4>Fasilitas adalah Amanah</h4>
+                <p>Setiap fasilitas yang kamu gunakan adalah <strong>amanah</strong> yang harus dijaga. Rawatlah dengan baik, gunakan sesuai peruntukan, dan kembalikan pada tempatnya. Sikapmu terhadap fasilitas madrasah mencerminkan kualitas akhlakmu.</p>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Fasilitas Madrasah</a>
+        </section>
+
+        <!-- Section F -->
+        <section class="section" id="F">
+            <span class="section-letter">F</span>
+            <h2>Ekstrakurikuler dan Pengembangan Diri</h2>
+
+            <p class="lead">
+                Ekstrakurikuler adalah laboratorium kehidupan — tempat kamu mengasah bakat, menemukan minat, dan membangun karakter di luar jam pelajaran formal.
+            </p>
+
+            <p>
+                Di MTsN 6 Agam, tersedia berbagai kegiatan ekstrakurikuler yang dapat kamu ikuti sesuai minat dan bakat. Mengikuti ekskul bukan hanya soal mengisi waktu luang — ia adalah investasi untuk pengembangan diri yang utuh.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">📖</div>
+                    <h4>Tahfidz Al-Qur'an</h4>
+                    <p>Program menghafal Al-Qur'an dengan bimbingan ustadz/ustadzah berpengalaman.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🏸</div>
+                    <h4>Olahraga</h4>
+                    <p>Futsal, voli, badminton, pencak silat — jaga kesehatan dan bangun sportivitas.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🎤</div>
+                    <h4>Seni Islami</h4>
+                    <p>Nasyid, kaligrafi, MTQ, dan berbagai kegiatan seni bernuansa keislaman.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🔬</div>
+                    <h4>Klub Sains</h4>
+                    <p>Eksperimen, olimpiade, dan proyek ilmiah untuk pecinta sains.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">✍️</div>
+                    <h4>Jurnalistik & Karya Ilmiah</h4>
+                    <p>Menulis artikel, majalah sekolah, dan karya ilmiah remaja.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🏕️</div>
+                    <h4>Pramuka</h4>
+                    <p>Membangun karakter, kepemimpinan, dan keterampilan hidup melalui kegiatan kepramukaan.</p>
+                </div>
+            </div>
+
+            <div class="key-concept">
+                <span class="label">📌 Saran</span>
+                <h4>Pilih 1-2 Ekskul yang Sesuai Minat</h4>
+                <p>Jangan terlalu banyak mengikuti ekskul — cukup <strong>1-2 kegiatan</strong> yang benar-benar kamu minati. Fokus lebih baik daripada tersebar. Ingat, kegiatan akademik tetap prioritas utama di kelas 7.</p>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Ekstrakurikuler</a>
+        </section>
+
+        <!-- Section G -->
+        <section class="section" id="G">
+            <span class="section-letter">G</span>
+            <h2>Nilai-Nilai Islami di MTsN 6 Agam</h2>
+
+            <p class="lead">
+                Yang membedakan madrasah dengan sekolah lain adalah penanaman nilai-nilai keislaman yang terintegrasi dalam setiap aktivitas — membentuk pribadi yang tidak hanya cerdas, tetapi juga berakhlak mulia.
+            </p>
+
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nilai Islami</th>
+                            <th>Penerapan di Madrasah</th>
+                            <th>Manfaat bagi Siswa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tauhid</strong></td>
+                            <td>Memulai aktivitas dengan Bismillah, mengakhiri dengan Alhamdulillah</td>
+                            <td>Hati tenang, segala urusan bernilai ibadah</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ikhlas</strong></td>
+                            <td>Belajar niat karena Allah, bukan sekadar nilai atau pujian</td>
+                            <td>Motivasi intrinsik yang kokoh</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Disiplin (Istiqamah)</strong></td>
+                            <td>Sholat tepat waktu, hadir sekolah tepat waktu</td>
+                            <td>Kebiasaan positif yang membentuk karakter</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jujur (Shidq)</strong></td>
+                            <td>Tidak menyontek, berkata benar, bertanggung jawab</td>
+                            <td>Kepercayaan diri dan kepercayaan orang lain</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sopan Santun (Adab)</strong></td>
+                            <td>Menghormati guru, menyayangi teman, berbakti pada orang tua</td>
+                            <td>Hubungan sosial yang harmonis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kerja Keras (Jihad)</strong></td>
+                            <td>Belajar sungguh-sungguh, tidak mudah menyerah</td>
+                            <td>Prestasi akademik dan kehidupan yang gemilang</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Peduli (Takaful)</strong></td>
+                            <td>Sedekah, bakti sosial, membantu teman yang kesulitan</td>
+                            <td>Jiwa sosial yang tinggi dan empati</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="quran-verse">
+                <div class="arabic">إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ</div>
+                <div class="translation">"Sesungguhnya yang takut kepada Allah di antara hamba-hamba-Nya, hanyalah orang-orang yang berilmu."</div>
+                <div class="reference">— QS. Fathir [35]: 28</div>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Nilai Islami di Madrasah</a>
+        </section>
+
+        <!-- Section H -->
+        <section class="section" id="H">
+            <span class="section-letter">H</span>
+            <h2>Tips Sukses Menjadi Pelajar Madrasah</h2>
+
+            <p class="lead">
+                Menjadi pelajar madrasah yang sukses bukan hanya soal nilai bagus — tetapi tentang keseimbangan antara prestasi akademik, kedalaman spiritual, dan kematangan karakter.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">🌅</div>
+                    <h4>Bangun Pagi & Tahajud</h4>
+                    <p>Mulai hari dengan sholat dan doa — keberkahan pagi adalah kunci produktivitas.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">📝</div>
+                    <h4>Catat dengan Rapi</h4>
+                    <p>Buat catatan yang sistematis — memudahkan review saat ujian.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">📚</div>
+                    <h4>Baca Sebelum Kelas</h4>
+                    <p>Preview materi 10 menit sebelum pelajaran dimulai — kamu akan lebih siap.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🙋</div>
+                    <h4>Aktif Bertanya</h4>
+                    <p>Jangan malu bertanya — bertanya adalah tanda kecerdasan, bukan kebodohan.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">👥</div>
+                    <h4>Belajar Kelompok</h4>
+                    <p>Diskusi dengan teman memperdalam pemahaman dan mempererat pertemanan.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🛌</div>
+                    <h4>Istirahat Cukup</h4>
+                    <p>Tidur 7-8 jam sehari — otak butuh istirahat untuk memproses ilmu.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🤲</div>
+                    <h4>Doa Sebelum & Sesudah Belajar</h4>
+                    <p>Libatkan Allah dalam setiap langkah — ilmu akan mudah masuk dan berkah.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">📓</div>
+                    <h4>Review Harian</h4>
+                    <p>Luangkan 30 menit setiap malam untuk mengulang pelajaran hari ini.</p>
+                </div>
+            </div>
+
+            <div class="key-concept">
+                <span class="label">📌 Doa Penutup Bab</span>
+                <h4>Doa Mohon Ilmu yang Bermanfaat</h4>
+                <p style="font-family: 'Amiri', serif; font-size: 1.3rem; text-align: right; direction: rtl; margin: 0.8rem 0; color: var(--primary-dark);">رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا</p>
+                <p>"Ya Tuhanku, tambahkanlah ilmu kepadaku, dan anugerahkanlah kepadaku pemahaman." Semoga Allah memberkahimu dalam menuntut ilmu di MTsN 6 Agam. Aamiin.</p>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Tips Sukses Pelajar</a>
+        </section>
+
+        <!-- Keywords -->
+        <div class="keywords">
+            <h3>◆ Kata Kunci Bab Ini</h3>
+            <div class="keyword-tags">
+                <span class="keyword-tag">MTsN 6 Agam</span>
+                <span class="keyword-tag">Madrasah Tsanawiyah</span>
+                <span class="keyword-tag">Adaptasi</span>
+                <span class="keyword-tag">Tata Tertib</span>
+                <span class="keyword-tag">Budaya Madrasah</span>
+                <span class="keyword-tag">Guru</span>
+                <span class="keyword-tag">Wali Kelas</span>
+                <span class="keyword-tag">Guru BK</span>
+                <span class="keyword-tag">Fasilitas</span>
+                <span class="keyword-tag">Ekstrakurikuler</span>
+                <span class="keyword-tag">Nilai Islami</span>
+                <span class="keyword-tag">Akhlak</span>
+                <span class="keyword-tag">Disiplin</span>
+                <span class="keyword-tag">Prestasi</span>
+                <span class="keyword-tag">Murabbi</span>
+            </div>
+
+            <div class="quran-verse" style="margin-top: 1rem;">
+                <div class="arabic">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
+                <div class="translation">"Dan katakanlah: 'Ya Tuhanku, tambahkanlah ilmu kepadaku.'"</div>
+                <div class="reference">— QS. Thaha [20]: 114</div>
+            </div>
+        </div>
+
+        <!-- Quiz CTA -->
+        <div class="quiz-cta">
+            <div class="icon">📝</div>
+            <h3>Uji Pemahaman Anda</h3>
+            <p>Setelah mempelajari Bab 2, ukur pemahaman Anda melalui uji formatif yang telah disiapkan. Jawab 10 pertanyaan pilihan ganda dan esai singkat.</p>
+            <a href="uji-formatif-2.html" class="quiz-btn">📝 Ikuti Uji Formatif Bab 2 →</a>
+        </div>
+
+        <!-- Chapter Navigation -->
+        <div class="chapter-nav">
+            <a href="1.html" class="nav-btn prev">
+                <span class="arrow">←</span>
+                <div>
+                    <div class="label">Sebelumnya</div>
+                    <div class="title">Bab 1: Mengenal Bimbingan dan Konseling</div>
+                </div>
+            </a>
+
+            <a href="2.html" class="nav-btn next">
+                <div>
+                    <div class="label">Selanjutnya</div>
+                    <div class="title">Bab 3: Mengenal Gaya Belajar</div>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎬</div>
+            <h3>Video Pembelajaran</h3>
+            <p>Video pembelajaran untuk bab ini akan segera tersedia. Silakan hubungi penulis untuk akses konten video lengkap.</p>
+            <p style="font-size: 0.85rem; color: var(--primary); margin-top: 1rem;">
+                📧 <a href="mailto:yultiswati07@gmail.com">yultiswati07@gmail.com</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">Y · YULTISWATI</div>
+        <p>© 2026 · Yultiswati, S.Pd.</p>
+        <p>Guru BK · MTsN 6 Agam · Hak Cipta Dilindungi Undang-Undang</p>
+        <p style="margin-top: 0.8rem;"><a href="mailto:yultiswati07@gmail.com">yultiswati07@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        });
+
+        // Modal
+        function openModal(e) {
+            if (e) e.preventDefault();
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('videoModal').classList.remove('active');
+        }
+
+        document.getElementById('videoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'videoModal') closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+
+</body>
+</html>

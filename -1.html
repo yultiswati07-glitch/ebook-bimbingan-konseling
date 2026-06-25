@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Mengenal Bimbingan dan Konseling | Modul BK Kelas 7 Semester I</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap');
+
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #40916c;
+            --primary-dark: #1b4332;
+            --accent: #d4a373;
+            --accent-light: #e9c46a;
+            --bg: #fefae0;
+            --bg-dark: #f0ead2;
+            --text: #283618;
+            --text-light: #606c38;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.15);
+            --shadow-lg: 0 10px 40px rgba(45, 106, 79, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0.6rem 2rem;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-bar a {
+            color: var(--accent-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover { color: var(--white); }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(45, 106, 79, 0.1);
+            z-index: 2000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(254, 250, 224, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero {
+            padding: 5rem 2rem 4rem;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg-dark) 50%, #dde5b6 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(45, 106, 79, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .chapter-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge.outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .chapter-label {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-light);
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: var(--primary-dark);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .author-line {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-width: 500px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-info { font-size: 0.9rem; }
+        .author-info strong { color: var(--primary-dark); display: block; }
+        .author-info span { color: var(--text-light); font-size: 0.85rem; }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 80px;
+        }
+
+        .section-letter {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-right: 0.8rem;
+            vertical-align: middle;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .section p.lead {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-style: italic;
+            border-left: 3px solid var(--accent);
+            padding-left: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Definition Cards */
+        .definition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .definition-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+
+        .definition-card .label {
+            display: inline-block;
+            background: var(--bg-dark);
+            color: var(--primary);
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .definition-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .definition-card p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Perspective Cards */
+        .perspective-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .perspective-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .perspective-card.general { border-left: 4px solid var(--primary-light); }
+        .perspective-card.islami { border-left: 4px solid var(--accent); }
+
+        .perspective-card .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            opacity: 0.3;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .perspective-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin: 0.5rem 0 0.8rem;
+        }
+
+        .perspective-card p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover { transform: translateY(-4px); }
+
+        .feature-item .icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-item h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Quran Verse */
+        .quran-verse {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .quran-verse .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            line-height: 2;
+            margin-bottom: 1rem;
+            direction: rtl;
+        }
+
+        .quran-verse .translation {
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.95;
+        }
+
+        .quran-verse .reference {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* Key Concept Box */
+        .key-concept {
+            background: var(--white);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .key-concept .label {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .key-concept h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .key-concept p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Table */
+        .comparison-table {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+            font-size: 0.9rem;
+            color: var(--text);
+            vertical-align: top;
+        }
+
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:hover { background: var(--bg-dark); }
+
+        /* Video Button */
+        .video-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.7rem 1.3rem;
+            border-radius: 50px;
+            border: 1px solid var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 1.5rem 0;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .video-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Keywords */
+        .keywords {
+            background: var(--bg-dark);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 3rem 0;
+        }
+
+        .keywords h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .keyword-tag {
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(45, 106, 79, 0.15);
+        }
+
+        /* Quiz CTA */
+        .quiz-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .quiz-cta .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+        .quiz-cta h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .quiz-cta p {
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .quiz-btn {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Navigation */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 3rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(45, 106, 79, 0.1);
+            border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            color: var(--text);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            transition: all 0.3s;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-btn.prev { justify-content: flex-start; }
+        .nav-btn.next { justify-content: flex-end; text-align: right; }
+        .nav-btn.disabled { opacity: 0.4; pointer-events: none; }
+
+        .nav-btn .arrow {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .nav-btn .label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn .title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        footer .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        footer p { font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+        footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        footer a:hover { color: var(--white); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .perspective-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 1.8rem; }
+            main { padding: 2rem 1.2rem; }
+            .section h2 { font-size: 1.4rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section { animation: fadeInUp 0.6s ease forwards; }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <span>📘 Bab 1 dari 10 · Modul BK Kelas 7 Semester I</span>
+        <a href="index.html">← Daftar Isi</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-brand">Y · YULTISWATI</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Daftar Isi</a></li>
+            <li><a href="#A">Pengertian</a></li>
+            <li><a href="#B">Hakikat</a></li>
+            <li><a href="#F">Fungsi</a></li>
+            <li><a href="uji-formatif-1.html">Uji Formatif</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="breadcrumb">
+                <a href="index.html">🏠 Daftar Isi</a> / <span>Bab 1</span>
+            </div>
+
+            <div class="chapter-badges">
+                <span class="badge">Bab 01</span>
+                <span class="badge outline">Pengantar BK</span>
+                <span class="badge outline">Kelas 7 · Semester I</span>
+            </div>
+
+            <div class="chapter-label">Bab 01 · Pengantar</div>
+            <h1>Mengenal Bimbingan dan Konseling</h1>
+            <p class="hero-subtitle">Sahabat Perjalananmu di Madrasah</p>
+            <p class="hero-desc">
+                Mengenal Bimbingan dan Konseling sebagai layanan penuh kasih yang mendampingi peserta didik mengenal diri, mengatasi tantangan belajar, dan meraih potensi terbaik — sebuah bentuk perhatian sekolah sebagai keluarga kedua bagi setiap pelajar.
+            </p>
+
+            <div class="author-line">
+                <div class="author-avatar">YY</div>
+                <div class="author-info">
+                    <strong>Yultiswati, S.Pd.</strong>
+                    <span>Guru BK · MTsN 6 Agam</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Section A -->
+        <section class="section" id="A">
+            <span class="section-letter">A</span>
+            <h2>Pengertian Bimbingan dan Konseling</h2>
+
+            <p class="lead">
+                Bimbingan dan Konseling (BK) adalah layanan bantuan yang diberikan kepada peserta didik untuk mengenali diri, memahami lingkungan, dan mengambil keputusan yang tepat bagi perkembangan hidupnya.
+            </p>
+
+            <p>
+                Ketika kamu masuk ke MTsN 6 Agam, kamu membawa cerita, harapan, dan mungkin juga kekhawatiran yang berbeda-beda. Ada yang semangat, ada yang cemas, ada yang masih bingung mencari arah. Di sinilah <strong>Bimbingan dan Konseling (BK)</strong> hadir — bukan sebagai "polisi sekolah", melainkan sebagai <em>sahabat perjalanan</em> yang siap mendengarkan, mendampingi, dan membantumu menemukan versi terbaik dari dirimu.
+            </p>
+
+            <p>
+                Dalam dunia pendidikan, BK dipandang sebagai sistem layanan profesional yang membantu peserta didik mencapai perkembangan optimal. Sementara dalam pandangan Islam, kegiatan membimbing dan menasihati adalah bagian dari <em>amar ma'ruf nahi munkar</em> — sebuah ibadah sosial yang dianjurkan oleh Rasulullah ﷺ.
+            </p>
+
+            <div class="definition-grid">
+                <div class="definition-card">
+                    <span class="label">📌 Definisi</span>
+                    <h4>Bimbingan</h4>
+                    <p>Proses pemberian bantuan yang sistematis kepada individu agar mampu mengenali diri, memahami kebutuhan, dan mengambil keputusan secara mandiri untuk masa depannya.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">📌 Definisi</span>
+                    <h4>Konseling</h4>
+                    <p>Hubungan bantuan profesional antara konselor dan konseli (siswa) melalui wawancara untuk mengatasi masalah, mengembangkan potensi, dan mengambil keputusan penting.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">📌 Definisi</span>
+                    <h4>Layanan BK</h4>
+                    <p>Paduan utuh antara bimbingan dan konseling yang dirancang untuk membantu peserta didik berkembang secara pribadi, sosial, belajar, dan karir — sesuai fitrahnya sebagai khalifah.</p>
+                </div>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Pengantar BK</a>
+        </section>
+
+        <!-- Section B -->
+        <section class="section" id="B">
+            <span class="section-letter">B</span>
+            <h2>Hakikat BK sebagai Layanan Bantuan</h2>
+
+            <p class="lead">
+                Memahami hakikat BK berarti menyelami esensi mengapa setiap siswa berhak mendapatkan pendampingan — karena setiap anak adalah unik, istimewa, dan memiliki cerita yang layak didengar.
+            </p>
+
+            <p>
+                BK bukan tempat "menghukum" siswa nakal. BK adalah rumah aman bagi siapa saja yang ingin bercerita, bertanya, atau sekadar mencari teman bicara. Di MTsN 6 Agam, guru BK hadir dengan senyum terbuka untuk semua siswa — dari yang sedang bingung memilih ekstrakurikuler, hingga yang sedang menghadapi masalah dengan teman.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">🤝</div>
+                    <h4>Layanan Kemanusiaan</h4>
+                    <p>BK adalah bentuk kepedulian terhadap sesama — cerminan akhlak mulia yang diajarkan Islam.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🎯</div>
+                    <h4>Berorientasi Potensi</h4>
+                    <p>Fokus pada kekuatan dan potensi siswa, bukan sekadar memperbaiki kelemahan.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🔒</div>
+                    <h4>Menjaga Kerahasiaan</h4>
+                    <p>Asas kerahasiaan adalah pondasi kepercayaan — cerita siswa aman bersama guru BK.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🌱</div>
+                    <h4>Proses Bertahap</h4>
+                    <p>Perubahan tidak terjadi dalam semalam. BK mendampingi proses tumbuh secara sabar.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">💡</div>
+                    <h4>Mandiri & Bertanggung Jawab</h4>
+                    <p>Tujuan akhir BK: siswa mampu mengambil keputusan sendiri dengan bijak.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🕌</div>
+                    <h4>Nilai-nilai Keislaman</h4>
+                    <p>BK di madrasah memadukan ilmu psikologi dengan nilai-nilai iman dan takwa.</p>
+                </div>
+            </div>
+
+            <div class="quran-verse">
+                <div class="arabic">وَالْمُؤْمِنُونَ وَالْمُؤْمِنَاتُ بَعْضُهُمْ أَوْلِيَاءُ بَعْضٍ ۚ يَأْمُرُونَ بِالْمَعْرُوفِ وَيَنْهَوْنَ عَنِ الْمُنكَرِ</div>
+                <div class="translation">"Dan orang-orang yang beriman, lelaki dan perempuan, sebahagian mereka (adalah) menjadi penolong bagi sebahagian yang lain. Mereka menyuruh (mengerjakan) yang ma'ruf, mencegah dari yang munkar..."</div>
+                <div class="reference">— QS. At-Taubah [9]: 71</div>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Hakikat BK</a>
+        </section>
+
+        <!-- Section C -->
+        <section class="section" id="C">
+            <span class="section-letter">C</span>
+            <h2>Empat Bidang Bimbingan</h2>
+
+            <p class="lead">
+                BK di sekolah mencakup empat bidang utama yang saling melengkapi — seperti empat sayap yang menerbangkan burung menuju perkembangan yang utuh.
+            </p>
+
+            <p>
+                Setiap siswa adalah manusia utuh yang memiliki dimensi pribadi, sosial, akademik, dan cita-cita masa depan. Oleh karena itu, layanan BK dirancang untuk menyentuh keempat bidang ini secara seimbang.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">🧘</div>
+                    <h4>Bidang Pribadi</h4>
+                    <p>Mengenal diri, menerima kelebihan & kekurangan, mengelola emosi, dan memperkuat iman.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">👥</div>
+                    <h4>Bidang Sosial</h4>
+                    <p>Belajar bergaul, berkomunikasi, bekerja sama, dan menyelesaikan konflik dengan teman.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">📚</div>
+                    <h4>Bidang Belajar</h4>
+                    <p>Menemukan gaya belajar, mengatur waktu, membangun motivasi, dan meraih prestasi.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🎓</div>
+                    <h4>Bidang Karir</h4>
+                    <p>Mengenal bakat & minat, merancang cita-cita, dan mempersiapkan masa depan.</p>
+                </div>
+            </div>
+
+            <div class="key-concept">
+                <span class="label">💎 Konsep Kunci</span>
+                <h4>Siswa yang "Bahagia dan Sukses"</h4>
+                <p>Tujuan BK di madrasah adalah membentuk siswa yang <strong>bahagia dengan dirinya</strong> (pribadi), <strong>harmonis dengan sesama</strong> (sosial), <strong>berprestasi di sekolah</strong> (belajar), dan <strong>siap menghadapi masa depan</strong> (karir) — sebuah keseimbangan yang mencerminkan konsep <em>insan kamil</em>.</p>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Empat Bidang BK</a>
+        </section>
+
+        <!-- Section D -->
+        <section class="section" id="D">
+            <span class="section-letter">D</span>
+            <h2>Unsur-unsur dalam Layanan BK</h2>
+
+            <p class="lead">
+                Layanan BK yang efektif melibatkan beberapa unsur yang saling bekerja sama — seperti tim yang solid untuk mendukung perkembanganmu.
+            </p>
+
+            <div class="definition-grid">
+                <div class="definition-card">
+                    <span class="label">👩‍🏫</span>
+                    <h4>Guru BK (Konselor)</h4>
+                    <p>Profesional terlatih yang memberikan layanan bimbingan dan konseling kepada siswa.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">🎒</span>
+                    <h4>Peserta Didik (Konseli)</h4>
+                    <p>Kamu — pemilik utama proses perkembangan. BK adalah untukmu dan olehmu.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">👨‍👩‍👧</span>
+                    <h4>Orang Tua / Wali</h4>
+                    <p>Mitra penting yang mengenal siswa paling dekat — kolaborasi sangat dibutuhkan.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">🏫</span>
+                    <h4>Guru Mata Pelajaran</h4>
+                    <p>Mitra yang membantu mengidentifikasi perkembangan siswa di kelas.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">👨‍💼</span>
+                    <h4>Kepala Sekolah</h4>
+                    <p>Pengambil kebijakan yang mendukung program BK di sekolah.</p>
+                </div>
+
+                <div class="definition-card">
+                    <span class="label">🤝</span>
+                    <h4>Masyarakat & Tokoh</h4>
+                    <p>Sumber belajar dan narasumber yang memperkaya wawasan siswa.</p>
+                </div>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Unsur-unsur BK</a>
+        </section>
+
+        <!-- Section E -->
+        <section class="section" id="E">
+            <span class="section-letter">E</span>
+            <h2>Jenis-jenis Layanan BK</h2>
+
+            <p class="lead">
+                BK di MTsN 6 Agam menyediakan berbagai jenis layanan yang dirancang sesuai kebutuhanmu — dari layanan klasikal di kelas hingga konseling pribadi yang mendalam.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">🏫</div>
+                    <h4>Layanan Klasikal</h4>
+                    <p>Layanan di depan kelas untuk seluruh siswa — seperti modul ini!</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">👤</div>
+                    <h4>Konseling Individual</h4>
+                    <p>Pertemuan empat mata antara siswa dan guru BK untuk masalah pribadi.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">👥</div>
+                    <h4>Konseling Kelompok</h4>
+                    <p>Diskusi bersama teman-teman yang memiliki masalah serupa.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">📋</div>
+                    <h4>Bimbingan Kelompok</h4>
+                    <p>Wadah diskusi topik-topik menarik bersama teman sebaya.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">📊</div>
+                    <h4>Alih Tangan (Referal)</h4>
+                    <p>Rujukan ke ahli lain (psikolog, dokter) jika dibutuhkan penanganan khusus.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">📝</div>
+                    <h4>Instrumentasi BK</h4>
+                    <p>Tes minat bakat, angket, dan alat bantu untuk mengenal diri lebih dalam.</p>
+                </div>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Jenis Layanan BK</a>
+        </section>
+
+        <!-- Section F -->
+        <section class="section" id="F">
+            <span class="section-letter">F</span>
+            <h2>Empat Fungsi Utama BK</h2>
+
+            <p class="lead">
+                BK memiliki empat fungsi utama yang saling melengkapi — seperti empat tiang yang menopang rumah perkembanganmu.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">🔍</div>
+                    <h4>Fungsi Pemahaman</h4>
+                    <p>Membantumu memahami diri, lingkungan, dan kondisi yang sedang dihadapi.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🛡️</div>
+                    <h4>Fungsi Pencegahan</h4>
+                    <p>Mencegah munculnya masalah sebelum terjadi — lebih baik mencegah daripada mengobati.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🔧</div>
+                    <h4>Fungsi Pengentasan</h4>
+                    <p>Membantu mengatasi masalah yang sedang kamu hadapi saat ini.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">💚</div>
+                    <h4>Fungsi Pemeliharaan & Pengembangan</h4>
+                    <p>Menjaga dan mengembangkan potensi baik yang sudah kamu miliki.</p>
+                </div>
+            </div>
+
+            <div class="key-concept">
+                <span class="label">📌 Refleksi</span>
+                <h4>BK: Teman, Bukan Musuh</h4>
+                <p>Banyak siswa takut dipanggil ke ruang BK. Padahal, dipanggil guru BK adalah tanda bahwa sekolah <strong>peduli</strong> padamu. Seperti sabda Rasulullah ﷺ: <em>"Agama itu nasihat."</em> (HR. Muslim). BK adalah wujud nasihat penuh kasih dari sekolah untukmu.</p>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Fungsi BK</a>
+        </section>
+
+        <!-- Section G -->
+        <section class="section" id="G">
+            <span class="section-letter">G</span>
+            <h2>Perbandingan Perspektif Umum dan Islam</h2>
+
+            <p class="lead">
+                BK dipraktikkan di seluruh dunia, namun di madrasah ia mendapat warna istimewa — dipadukan dengan nilai-nilai keislaman yang memperkaya maknanya.
+            </p>
+
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Perspektif Umum (Barat)</th>
+                            <th>Perspektif Islam (Madrasah)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Dasar Pemikiran</strong></td>
+                            <td>Psikologi humanistik, behavioristik, kognitif</td>
+                            <td>Psikologi + nilai Al-Qur'an dan Hadits</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tujuan Akhir</strong></td>
+                            <td>Kesejahteraan psikologis & kemandirian</td>
+                            <td>Kesejahteraan dunia-akhirat (<em>sa'adah fid-darain</em>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pandangan ttg Manusia</strong></td>
+                            <td>Individu unik yang harus dikembangkan</td>
+                            <td>Hamba Allah & khalifah yang memiliki fitrah</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sumber Masalah</strong></td>
+                            <td>Konflik internal, lingkungan, perkembangan</td>
+                            <td>Sama + jarak dari Allah sebagai sumber utama</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Metode Bantuan</strong></td>
+                            <td>Teknik konseling profesional</td>
+                            <td>Teknik konseling + tazkiyatun nafs, doa, dzikir</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Peran Konselor</strong></td>
+                            <td>Profesional netral</td>
+                            <td>Profesional + sebagai <em>murabbi</em> (pendidik iman)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nilai yang Ditanamkan</strong></td>
+                            <td>Toleransi, demokrasi, HAM</td>
+                            <td>Sama + akhlak karimah, tauhid, ibadah</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Perbandingan Perspektif</a>
+        </section>
+
+        <!-- Section H -->
+        <section class="section" id="H">
+            <span class="section-letter">H</span>
+            <h2>Manfaat Mengenal BK bagi Siswa Kelas 7</h2>
+
+            <p class="lead">
+                Sebagai siswa baru di MTsN 6 Agam, mengenal BK lebih awal adalah investasi berharga untuk perjalanan belajarmu yang menyenangkan dan bermakna.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">🌟</div>
+                    <h4>Adaptasi Lebih Mudah</h4>
+                    <p>BK membantumu beradaptasi dengan lingkungan madrasah yang baru.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">💪</div>
+                    <h4>Kenali Diri Sendiri</h4>
+                    <p>Menemukan bakat, minat, gaya belajar, dan potensi unikmu.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🧠</div>
+                    <h4>Kelola Emosi</h4>
+                    <p>Belajar mengelola perasaan, stres, dan tekanan dengan bijak.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🤗</div>
+                    <h4>Punya Tempat Curhat</h4>
+                    <p>Guru BK siap mendengarkan ceritamu dengan penuh empati.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🎯</div>
+                    <h4>Rancang Masa Depan</h4>
+                    <p>Mulai merencanakan cita-cita sejak dini dengan panduan yang tepat.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="icon">🕌</div>
+                    <h4>Perkuat Iman</h4>
+                    <p>BK di madrasah membantumu mendekat kepada Allah dalam setiap langkah.</p>
+                </div>
+            </div>
+
+            <div class="quran-verse">
+                <div class="arabic">يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ</div>
+                <div class="translation">"Allah akan mengangkat (derajat) orang-orang yang beriman di antaramu dan orang-orang yang berilmu beberapa derajat."</div>
+                <div class="reference">— QS. Al-Mujadilah [58]: 11</div>
+            </div>
+
+            <a href="#" class="video-btn" onclick="openModal(event)">🎬 Tampilkan Video: Manfaat BK</a>
+        </section>
+
+        <!-- Keywords -->
+        <div class="keywords">
+            <h3>◆ Kata Kunci Bab Ini</h3>
+            <div class="keyword-tags">
+                <span class="keyword-tag">Bimbingan</span>
+                <span class="keyword-tag">Konseling</span>
+                <span class="keyword-tag">Guru BK</span>
+                <span class="keyword-tag">Konselor</span>
+                <span class="keyword-tag">Konseli</span>
+                <span class="keyword-tag">Layanan Klasikal</span>
+                <span class="keyword-tag">Konseling Individual</span>
+                <span class="keyword-tag">Bidang Pribadi</span>
+                <span class="keyword-tag">Bidang Sosial</span>
+                <span class="keyword-tag">Bidang Belajar</span>
+                <span class="keyword-tag">Bidang Karir</span>
+                <span class="keyword-tag">Fungsi Pemahaman</span>
+                <span class="keyword-tag">Fungsi Pencegahan</span>
+                <span class="keyword-tag">Asas Kerahasiaan</span>
+            </div>
+
+            <div class="quran-verse" style="margin-top: 1rem;">
+                <div class="arabic">ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ</div>
+                <div class="translation">"Serulah (manusia) kepada jalan Tuhanmu dengan hikmah dan pengajaran yang baik..."</div>
+                <div class="reference">— QS. An-Nahl [16]: 125</div>
+            </div>
+        </div>
+
+        <!-- Quiz CTA -->
+        <div class="quiz-cta">
+            <div class="icon">📝</div>
+            <h3>Uji Pemahaman Anda</h3>
+            <p>Setelah mempelajari Bab 1, ukur pemahaman Anda melalui uji formatif yang telah disiapkan. Jawab 10 pertanyaan pilihan ganda dan esai singkat.</p>
+            <a href="uji-formatif-1.html" class="quiz-btn">📝 Ikuti Uji Formatif Bab 1 →</a>
+        </div>
+
+        <!-- Chapter Navigation -->
+        <div class="chapter-nav">
+            <a href="index.html" class="nav-btn prev">
+                <span class="arrow">←</span>
+                <div>
+                    <div class="label">Kembali ke</div>
+                    <div class="title">Daftar Isi Buku</div>
+                </div>
+            </a>
+
+            <a href="2.html" class="nav-btn next">
+                <div>
+                    <div class="label">Selanjutnya</div>
+                    <div class="title">Bab 2: Cara Belajar di MTsN 6 Agam</div>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎬</div>
+            <h3>Video Pembelajaran</h3>
+            <p>Video pembelajaran untuk bab ini akan segera tersedia. Silakan hubungi penulis untuk akses konten video lengkap.</p>
+            <p style="font-size: 0.85rem; color: var(--primary); margin-top: 1rem;">
+                📧 <a href="mailto:yultiswati07@gmail.com">yultiswati07@gmail.com</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">Y · YULTISWATI</div>
+        <p>© 2026 · Yultiswati, S.Pd.</p>
+        <p>Guru BK · MTsN 6 Agam · Hak Cipta Dilindungi Undang-Undang</p>
+        <p style="margin-top: 0.8rem;"><a href="mailto:yultiswati07@gmail.com">yultiswati07@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        });
+
+        // Modal
+        function openModal(e) {
+            if (e) e.preventDefault();
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('videoModal').classList.remove('active');
+        }
+
+        document.getElementById('videoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'videoModal') closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+
+</body>
+</html>
